@@ -1,0 +1,59 @@
+# ─── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Environnements virtuels ──────────────────────────────
+venv/
+env/
+.env
+.venv
+ENV/
+
+# ─── Cache et base de données locale ─────────────────────
+data/cache_meteo.db
+data/*.db
+*.sqlite
+*.sqlite3
+
+# ─── Clés API et secrets (NE JAMAIS PUBLIER) ─────────────
+.env.local
+secrets.toml
+.streamlit/secrets.toml
+config/secrets.py
+api_keys.py
+
+# ─── Jupyter ──────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ─── Données personnelles / terrain (propriétaires) ──────
+data/terrain_prive/
+data/clients/
+data/parcelles_reelles/
+
+# ─── IDE ──────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── OS ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Tests et coverage ────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ─── Logs ─────────────────────────────────────────────────
+*.log
+logs/

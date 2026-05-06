@@ -1,0 +1,22 @@
+# AgriPredict eFarms — dépendances Python
+# Python >= 3.10 requis (for X | Y type hints)
+
+# Interface utilisateur
+streamlit>=1.31.0
+
+# Visualisation interactive
+plotly>=5.18.0
+
+# Calcul scientifique (application layer uniquement — PAS pour les méthodes de base)
+numpy>=1.26.0
+pandas>=2.1.0
+
+# Tests
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Utilitaires
+python-dotenv>=1.0.0
+
+# Optionnel : validation des résultats
+scipy>=1.11.0
