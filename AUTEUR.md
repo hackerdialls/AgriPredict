@@ -39,7 +39,7 @@ violation de la licence et peut faire l'objet de poursuites.
 
 ## Preuve de création originale
 
-- Premier commit Git horodaté : **Mai 2025**
+- Premier commit Git horodaté : **Mai 2026**
 - Institution académique superviseure : **UNA Abidjan**
 - Encadrant : Professeur du cours Analyse Numérique et Applications
 
