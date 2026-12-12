@@ -1,0 +1,39 @@
+{
+  "nom": "Riz",
+  "nom_scientifique": "Oryza sativa",
+  "famille": "Poaceae (graminées)",
+  "icone": "🌾",
+  "couleur_hex": "#A5D6A7",
+  "description": "Céréale de base pour la sécurité alimentaire. Cultivé en zones humides et irriguées de CI. Cycle court de 4 mois.",
+  "parametres_croissance": {
+    "modele": "logistique",
+    "L_kg_ha": 5500,
+    "k_j": 0.07,
+    "t0_jours": 60,
+    "duree_jours": 120,
+    "gdd_requis": 2800,
+    "t_base_c": 10.0,
+    "t_opt_c": 30.0,
+    "t_max_c": 40.0
+  },
+  "besoins_sol": {
+    "azote_kg_ha": 100,
+    "phosphore_kg_ha": 50,
+    "potassium_kg_ha": 70,
+    "pH_min": 5.5,
+    "pH_max": 7.0,
+    "argile_pct_min": 30,
+    "argile_pct_max": 60
+  },
+  "donnees_economiques": {
+    "prix_bord_champ_fcfa_kg": 145,
+    "prix_intrants_fcfa_ha": 220000,
+    "rendement_moyen_ci_kg_ha": 2800,
+    "rendement_potentiel_kg_ha": 8000,
+    "rendement_agripredict_cible_kg_ha": 5500
+  },
+  "mesures_terrain_reference": {
+    "jours":    [0, 20, 40, 60, 80, 100, 120],
+    "biomasse": [0, 200, 900, 2800, 4600, 5300, 5450]
+  }
+}

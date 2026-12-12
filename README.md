@@ -6,8 +6,8 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.31+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-5.18+-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
 ![License](https://img.shields.io/badge/Licence-CC%20BY--NC%204.0-orange?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-2ECC71?style=for-the-badge)
-![Tests](https://img.shields.io/badge/Tests-86%20passed-2ECC71?style=for-the-badge)
+![Status](https://img.shields.io/badge/Projet-Acad%C3%A9mique%20M2-2ECC71?style=for-the-badge)
+![Tests](https://img.shields.io/badge/Tests-131%20passed-2ECC71?style=for-the-badge)
 ![Author](https://img.shields.io/badge/Auteur-DIALLO%20%7C%20UNA%20Abidjan-blue?style=for-the-badge)
 
 **Méthodes numériques avancées au service de l'agriculture ivoirienne**
@@ -17,9 +17,11 @@
 > ⚠️ **Licence CC BY-NC 4.0** — Usage académique libre. **Usage commercial interdit sans accord écrit.**
 > Contact : daou.diall227@gmail.com
 
-[🚀 Demo Live](#) · [📖 Documentation](#architecture) · [🔬 Méthodes](#méthodes-numériques) · [👤 Auteur](AUTEUR.md)
+[📖 Documentation](#architecture) · [🔬 Méthodes](#méthodes-numériques) · [👤 Auteur](AUTEUR.md)
 
 </div>
+
+> **🇬🇧 In English —** AgriPredict eFarms is a crop-yield prediction platform for Côte d'Ivoire built during my Master's in Computer Engineering (Université Nangui Abrogoua, Abidjan). It covers 6 strategic crops (cocoa, coffee, maize, rice, cassava, yam), uses real climate data (NASA POWER), and implements **8 numerical methods from scratch in pure Python** (Jacobi, Gauss-Seidel, SOR, Thomas algorithm, quadratic splines, Simpson's rule, Levenberg-Marquardt, dynamic programming). Growth-curve calibration reaches **R² = 0.997**, and the crop-rotation optimiser improves total revenue by **+28 %** versus a random rotation in the studied scenario. The project includes a Streamlit web app and **131 unit tests**.
 
 ---
 
@@ -37,8 +39,8 @@ et s'appuie sur des données climatiques réelles (NASA POWER).
 | 🌾 Cultures modélisées | 6 (cacao, café, maïs, riz, manioc, igname) |
 | ⚙️ Méthodes numériques | 8 — toutes implémentées **from scratch** |
 | 📡 Régions CI couvertes | 8 (données NASA POWER réelles) |
-| 📈 Gain rendement estimé | **+35%** vs pratiques traditionnelles |
-| ✅ Tests unitaires | >35 tests — couverture complète |
+| 📈 Écart cible AgriPredict vs moyenne nationale FAOSTAT | ~185% (hors café, cas particulier) — voir `notebooks/05_validation_donnees_reelles.ipynb` |
+| ✅ Tests unitaires | 131 tests — couverture complète |
 
 ---
 
@@ -104,8 +106,9 @@ AgriPredict/
 │   │   ├── thomas.py              # 📐 Thomas O(n) — solveur tridiagonal
 │   │   ├── splines_quadratiques.py# 〰️ Splines quadratiques C¹
 │   │   ├── simpson.py             # ∫ Simpson composite + adaptatif
-│   │   ├── levenberg_marquardt.py # 🎯 LM — calibration non linéaire
-│   │   └── linear_solvers.py      # 🔢 Gauss + LU (référence)
+│   │   ├── levenberg_marquardt.py # 🎯 LM — calibration non linéaire + IC
+│   │   ├── linear_solvers.py      # 🔢 Gauss + LU (référence)
+│   │   └── diagnostics.py         # 🩺 Conditionnement + rayon spectral (diagnostic, via numpy)
 │   │
 │   ├── soil/
 │   │   └── nutrient_diffusion.py  # 🌱 Diffusion Crank-Nicolson + Thomas/GS/SOR
@@ -130,24 +133,32 @@ AgriPredict/
 │       ├── 02_Solveurs_Iteratifs.py # ⚙️ Démo interactive Jacobi/GS/SOR
 │       ├── 03_Diffusion_Sol.py      # 🌱 Simulation diffusion nutriments
 │       ├── 04_Croissance_Cultures.py# 📈 Splines + LM interactifs
-│       ├── 05_Temps_Thermique.py    # 🌡️ GDD depuis NASA POWER
+│       ├── 05_Temps_Thermique.py    # 🌡️ GDD depuis NASA POWER (badge réel/simulé)
 │       ├── 06_Rotation_Optimale.py  # 🔄 Calendrier DP
-│       └── 07_Prediction_Rendement.py# 🎯 Dashboard prédiction complet
+│       └── 07_Prediction_Rendement.py# 🎯 Dashboard prédiction complet (badge réel/simulé)
 │
-├── data/cultures/                  # Paramètres JSON par culture
-│   ├── mais.json
-│   ├── riz.json
-│   ├── manioc.json
-│   ├── igname.json
-│   ├── cacao.json
-│   └── cafe.json
+├── notebooks/                      # Notebooks Jupyter (exécutables de bout en bout)
+│   ├── 01_exploration_donnees.ipynb
+│   ├── 02_etude_convergence_jacobi_gs_sor.ipynb
+│   ├── 03_omega_optimal_sor.ipynb
+│   ├── 04_validation_splines.ipynb
+│   ├── 05_validation_donnees_reelles.ipynb   # 🔎 Confrontation aux données FAOSTAT réelles
+│   └── 06_analyse_sensibilite.ipynb          # 📊 Sensibilité OAT rotation + IC calibration LM
 │
-├── tests/                          # Suite pytest (35+ tests)
-│   ├── test_iterative_solvers.py
-│   ├── test_thomas.py
-│   ├── test_splines.py
-│   ├── test_simpson.py
-│   └── test_diffusion.py
+├── data/
+│   ├── cultures/                   # Paramètres JSON par culture (curés, pas des données brutes)
+│   │   ├── mais.json / riz.json / manioc.json / igname.json / cacao.json / cafe.json
+│   └── reference_externe/          # 📡 Données FAOSTAT réelles (validation externe)
+│       ├── faostat_rendement_*.csv
+│       └── SOURCES.md              # Provenance, date de collecte, limites
+│
+├── docs/generators/                 # Scripts de génération des livrables Word/PowerPoint
+│
+├── tests/                          # Suite pytest (131 tests)
+│   ├── test_iterative_solvers.py, test_thomas.py, test_splines.py, test_simpson.py
+│   ├── test_diffusion.py, test_levenberg_marquardt.py, test_diagnostics.py
+│   ├── test_validation_externe.py  # Validation vs FAOSTAT (données non synthétiques)
+│   └── test_validation_scipy.py    # Validation croisée vs numpy/scipy
 │
 ├── .streamlit/config.toml          # Thème dark premium
 └── requirements.txt
@@ -236,6 +247,25 @@ print(f"T_max juillet : {donnees['T2M_MAX'][180]:.1f}°C")
 - Modèles ECMWF / GFS
 - Idéal pour la planification à court terme
 
+### ⚠️ Mécanisme de repli hors ligne (à connaître avant toute interprétation des résultats)
+
+Si l'API NASA POWER ou Open-Meteo est injoignable (hors ligne, timeout, quota
+dépassé), le client **ne lève pas d'erreur** : il substitue automatiquement
+des données climatiques **simulées** (sinusoïde saisonnière + bruit), afin
+que l'application reste utilisable en démonstration hors ligne.
+
+Cette substitution est désormais **tracée de bout en bout** :
+- chaque dict retourné porte une clé `"source"` (`"nasa_power"` / `"open-meteo"`
+  vs `"simulation"`), y compris après un aller-retour par le cache SQLite local ;
+- l'interface Streamlit (pages *Temps Thermique* et *Prédiction Rendement*)
+  affiche explicitement un badge **✅ données réelles** ou **⚠️ données simulées**
+  selon cette clé.
+
+**Implication méthodologique** : toute prédiction ou étude de convergence basée
+sur des données marquées `simulation` reflète un climat synthétique plausible,
+pas une mesure réelle — à interpréter en conséquence dans une analyse de
+résultats (mémoire/thèse).
+
 ---
 
 ## 🌾 Cultures modélisées
@@ -279,7 +309,7 @@ from agripredict_core.rotation.dynamic_programming import OptimisateurRotation
 opt = OptimisateurRotation(n_saisons=4, cultures=["mais", "arachide", "riz", "manioc"])
 plan = opt.optimiser(azote_initial=110)
 print(f"Rotation optimale : {' → '.join(plan['sequence_optimale'])}")
-print(f"Revenu total : {plan['revenu_total_usd_ha']:.0f} USD/ha")
+print(f"Revenu total : {plan['revenu_total_fcfa_ha']:.0f} FCFA/ha")
 
 # 5. Diffusion sol (Thomas)
 from agripredict_core.soil.nutrient_diffusion import DiffusionNutriments
@@ -297,13 +327,23 @@ print(f"Concentration racinaire (30j) : {sol.concentration_zone_racinaire():.1f}
 pytest tests/ -v
 
 # Résultat attendu :
-# tests/test_iterative_solvers.py .......... PASSED  (18 tests)
-# tests/test_thomas.py .......... PASSED       (8 tests)
-# tests/test_splines.py .......... PASSED      (12 tests)
-# tests/test_simpson.py .......... PASSED       (9 tests)
-# tests/test_diffusion.py .......... PASSED    (14 tests)
-# ===== 61 passed in <10s =====
+# tests/test_iterative_solvers.py ......... PASSED   (26 tests)
+# tests/test_thomas.py .......... PASSED             (8 tests)
+# tests/test_splines.py .......... PASSED            (14 tests)
+# tests/test_simpson.py .......... PASSED            (18 tests)
+# tests/test_diffusion.py .......... PASSED          (23 tests)
+# tests/test_levenberg_marquardt.py ..... PASSED     (6 tests)
+# tests/test_diagnostics.py ..... PASSED             (5 tests)
+# tests/test_data_provenance.py ..... PASSED         (5 tests)
+# tests/test_validation_externe.py ..... PASSED      (13 tests)
+# tests/test_validation_scipy.py ..... PASSED        (13 tests)
+# ===== 131 passed in <20s =====
 ```
+
+`test_validation_externe.py` et `test_validation_scipy.py` sont les deux
+fichiers de test confrontés à des références **externes au projet**
+(données FAOSTAT réelles, et bibliothèques numpy/scipy établies) — le reste
+de la suite valide surtout l'auto-cohérence mathématique des algorithmes.
 
 ---
 
@@ -335,13 +375,13 @@ pytest tests/ -v
 - ✅ Commentaires et docstrings en **français**
 - ✅ Hiérarchie de convergence SOR > GS > Jacobi démontrée
 - ✅ Continuité C¹ des splines vérifiée par tests automatiques
-- ✅ >35 tests unitaires, tous passants
+- ✅ 89 tests unitaires, tous passants
 
 ---
 
 ## 📜 License
 
-MIT License — Libre d'utilisation pour des projets académiques et de recherche.
+CC BY-NC 4.0 — Libre d'utilisation académique. Usage commercial interdit sans accord écrit (voir [LICENSE](LICENSE) et [AUTEUR.md](AUTEUR.md)).
 
 ---
 

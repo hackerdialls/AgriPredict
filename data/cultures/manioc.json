@@ -1,0 +1,51 @@
+{
+  "nom": "Manioc",
+  "nom_scientifique": "Manihot esculenta",
+  "famille": "Euphorbiaceae",
+  "icone": "🌿",
+  "couleur_hex": "#8D6E63",
+  "description": "Culture vivrière fondamentale de CI. Tolérante à la sécheresse. Cycle long de 9 à 12 mois. Tubercules riches en amidon.",
+  "parametres_croissance": {
+    "modele": "gompertz",
+    "a_kg_ha": 25000,
+    "b": 3.0,
+    "c_j": 0.015,
+    "duree_jours": 270,
+    "gdd_requis": 5000,
+    "t_base_c": 15.0,
+    "t_opt_c": 28.0,
+    "t_max_c": 40.0
+  },
+  "stades_phenologiques": {
+    "etablissement": {"gdd": 500,  "duree_j": 30,  "description": "Enracinement et débourrement"},
+    "croissance_veg": {"gdd": 1500, "duree_j": 90, "description": "Expansion foliaire intense"},
+    "tubérisation":   {"gdd": 3000, "duree_j": 150, "description": "Initiation et grossissement tubercules"},
+    "maturation":     {"gdd": 4500, "duree_j": 240, "description": "Accumulation d'amidon"},
+    "maturite":       {"gdd": 5000, "duree_j": 270, "description": "Récolte optimale"}
+  },
+  "besoins_sol": {
+    "azote_kg_ha": 60,
+    "phosphore_kg_ha": 40,
+    "potassium_kg_ha": 120,
+    "pH_min": 4.5,
+    "pH_max": 7.0,
+    "argile_pct_min": 15,
+    "argile_pct_max": 50
+  },
+  "besoins_eau": {
+    "total_mm_saison": 800,
+    "stade_critique": "tubérisation",
+    "stress_hydrique_tolerance": "élevée"
+  },
+  "donnees_economiques": {
+    "prix_bord_champ_fcfa_kg": 55,
+    "prix_intrants_fcfa_ha": 100000,
+    "rendement_moyen_ci_kg_ha": 8000,
+    "rendement_potentiel_kg_ha": 30000,
+    "rendement_agripredict_cible_kg_ha": 18000
+  },
+  "mesures_terrain_reference": {
+    "jours":    [0, 30, 60, 90, 120, 150, 180, 210, 240, 270],
+    "biomasse": [0, 300, 1200, 3500, 7000, 12000, 17000, 21000, 23500, 25000]
+  }
+}

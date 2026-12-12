@@ -1,0 +1,51 @@
+{
+  "nom": "Maïs",
+  "nom_scientifique": "Zea mays",
+  "famille": "Poaceae (graminées)",
+  "icone": "🌽",
+  "couleur_hex": "#F9A825",
+  "description": "Céréale la plus cultivée en Côte d'Ivoire. Deux saisons par an (mars-juillet et août-décembre). Culture vivrière et commerciale.",
+  "parametres_croissance": {
+    "modele": "logistique",
+    "L_kg_ha": 4500,
+    "k_j": 0.08,
+    "t0_jours": 55,
+    "duree_jours": 120,
+    "gdd_requis": 2700,
+    "t_base_c": 10.0,
+    "t_opt_c": 28.0,
+    "t_max_c": 40.0
+  },
+  "stades_phenologiques": {
+    "germination":   {"gdd": 200,  "duree_j": 7,   "description": "Levée des plantules"},
+    "vegetation":    {"gdd": 700,  "duree_j": 35,  "description": "Développement foliaire actif"},
+    "floraison":     {"gdd": 1500, "duree_j": 65,  "description": "Pollinisation — stade critique"},
+    "fructification":{"gdd": 2500, "duree_j": 100, "description": "Remplissage des grains"},
+    "maturite":      {"gdd": 2700, "duree_j": 120, "description": "Grain sec — récolte"}
+  },
+  "besoins_sol": {
+    "azote_kg_ha": 120,
+    "phosphore_kg_ha": 60,
+    "potassium_kg_ha": 80,
+    "pH_min": 5.5,
+    "pH_max": 7.5,
+    "argile_pct_min": 10,
+    "argile_pct_max": 40
+  },
+  "besoins_eau": {
+    "total_mm_saison": 600,
+    "stade_critique": "floraison",
+    "stress_hydrique_tolerance": "modérée"
+  },
+  "donnees_economiques": {
+    "prix_bord_champ_fcfa_kg": 120,
+    "prix_intrants_fcfa_ha": 180000,
+    "rendement_moyen_ci_kg_ha": 2500,
+    "rendement_potentiel_kg_ha": 6000,
+    "rendement_agripredict_cible_kg_ha": 4500
+  },
+  "mesures_terrain_reference": {
+    "jours":    [0, 15, 30, 45, 60, 75, 90, 105, 120],
+    "biomasse": [0, 120, 580, 1800, 3200, 4100, 4400, 4450, 4480]
+  }
+}

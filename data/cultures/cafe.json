@@ -1,0 +1,37 @@
+{
+  "nom": "Café",
+  "nom_scientifique": "Coffea canephora (Robusta)",
+  "famille": "Rubiaceae",
+  "icone": "☕",
+  "couleur_hex": "#4E342E",
+  "description": "Deuxième culture d'exportation de CI. Robusta majoritaire. Arbre pérenne, récolte annuelle de novembre à mars.",
+  "parametres_croissance": {
+    "modele": "logistique",
+    "L_kg_ha": 1200,
+    "k_j": 0.035,
+    "t0_jours": 90,
+    "duree_jours": 150,
+    "gdd_requis": 3500,
+    "t_base_c": 12.0,
+    "t_opt_c": 24.0,
+    "t_max_c": 36.0
+  },
+  "besoins_sol": {
+    "azote_kg_ha": 100,
+    "phosphore_kg_ha": 40,
+    "potassium_kg_ha": 160,
+    "pH_min": 5.0,
+    "pH_max": 6.5
+  },
+  "donnees_economiques": {
+    "prix_bord_champ_fcfa_kg": 700,
+    "prix_intrants_fcfa_ha": 280000,
+    "rendement_moyen_ci_kg_ha": 500,
+    "rendement_potentiel_kg_ha": 2000,
+    "rendement_agripredict_cible_kg_ha": 1100
+  },
+  "mesures_terrain_reference": {
+    "jours":    [0, 30, 60, 90, 120, 150],
+    "biomasse": [0, 40, 180, 550, 1000, 1150]
+  }
+}

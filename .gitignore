@@ -31,7 +31,6 @@ api_keys.py
 
 # ─── Jupyter ──────────────────────────────────────────────
 .ipynb_checkpoints/
-*.ipynb
 
 # ─── Données personnelles / terrain (propriétaires) ──────
 data/terrain_prive/
@@ -57,3 +56,7 @@ htmlcov/
 # ─── Logs ─────────────────────────────────────────────────
 *.log
 logs/
+
+# Environnement local
+streamlit_env/
+.claude/

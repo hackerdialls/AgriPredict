@@ -1,0 +1,37 @@
+{
+  "nom": "Igname",
+  "nom_scientifique": "Dioscorea spp.",
+  "famille": "Dioscoreaceae",
+  "icone": "🥔",
+  "couleur_hex": "#FF8F00",
+  "description": "Tubercule à haute valeur culturelle et commerciale. CI est le 1er producteur mondial. Cycle de 8 mois. Exigeant en azote.",
+  "parametres_croissance": {
+    "modele": "gompertz",
+    "a_kg_ha": 20000,
+    "b": 4.0,
+    "c_j": 0.012,
+    "duree_jours": 240,
+    "gdd_requis": 4500,
+    "t_base_c": 15.0,
+    "t_opt_c": 28.0,
+    "t_max_c": 38.0
+  },
+  "besoins_sol": {
+    "azote_kg_ha": 80,
+    "phosphore_kg_ha": 60,
+    "potassium_kg_ha": 150,
+    "pH_min": 5.5,
+    "pH_max": 7.0
+  },
+  "donnees_economiques": {
+    "prix_bord_champ_fcfa_kg": 180,
+    "prix_intrants_fcfa_ha": 250000,
+    "rendement_moyen_ci_kg_ha": 8000,
+    "rendement_potentiel_kg_ha": 25000,
+    "rendement_agripredict_cible_kg_ha": 15000
+  },
+  "mesures_terrain_reference": {
+    "jours":    [0, 30, 60, 90, 120, 150, 180, 210, 240],
+    "biomasse": [0, 200, 900, 3000, 7000, 12000, 16000, 18500, 19500]
+  }
+}
